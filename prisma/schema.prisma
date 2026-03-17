@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String            @id @default(cuid())
+  nom             String
+  prenom          String
+  email           String            @unique
+  numero          String
+  password        String
+  paysProvenance  String?
+  role            Role
+  prestatairetype PrestataireType[]
+  villeUser       String?
+  commune         String?
+
+  comptes       Compte[]
+  villes        Ville[] // 1 utilisateur ajoute 1 ou plusieurs ville
+
+  Paiement      Paiement[]
+ 
+}
+
+model Compte {
+  id           String   @id @default(cuid())
+  dateCreation DateTime @updatedAt
+  typeCompte   Role
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade) // 1 compte est utilisé ou est associé à un seul utilisateur
+}
+
+model Ville {
+  id          String @id @default(cuid())
+  nom         String
+  description String
+  urlPhotos   String
+  // photos      Photos[]
+
+  user          User            @relation(fields: [userId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  userId        String
+  logement      Logement[]
+  vehicule      Vehicule[]
+  restaurant    Restaurant[]
+  sitetouristic SiteTouristic[]
+  reservation   Reservation[]
+  metaDonnees   MetaDonnees[]
+}
+
+model Reservation {
+  id              String  @id @default(cuid())
+  dataReservation Json?
+  DateTime        DateTime?
+  Debut           DateTime?
+  Fin             DateTime?
+  nbreTotal       String
+
+  ville   Ville  @relation(fields: [villeId], references: [id])
+  villeId String
+}
+
+model Logement {
+  id          String @id @default(cuid())
+  nom         String
+  prix        String
+  description String
+  disponible  String
+  urlPhotos   String
+  // photos      Photos[]
+  // nomProprietaire String
+
+  ville   Ville  @relation(fields: [villeId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  villeId String
+}
+
+model Vehicule {
+  id              String  @id @default(cuid())
+  prix            String
+  marque          String
+  modele          String
+  disponible      String
+  urlPhotos       String
+  immatriculation String?
+  // photos          Photos[]
+  // nomProprietaire String
+
+  ville   Ville  @relation(fields: [villeId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  villeId String
+}
+
+model Paiement {
+  id         String  @id @default(cuid())
+  nom        String
+  prenom     String
+  montant    String
+  nomcarte   String
+  numcarte   String
+  expiration String
+  cvv        String?
+  createdAt       DateTime @default(now()) // Date de création automatique
+  // photos          Photos[]
+  // nomProprietaire String
+
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade) // 1 compte est utilisé ou est associé à un seul utilisateur
+
+}
+
+model Restaurant {
+  id               String @id @default(cuid())
+  nom              String
+  // type             String
+  adresse          String
+  horaireOuverture String
+  menu             String
+  urlPhotos        String
+  // photos           Photos[]
+  prixTable        String
+
+  ville   Ville  @relation(fields: [villeId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  villeId String
+}
+
+model SiteTouristic {
+  id               String @id @default(cuid())
+  nom              String
+  type             String
+  adresse          String
+  horaireOuverture String
+  urlPhotos        String
+  prixPersonne     String
+  // prixEntrees      Float
+  // photos           Photos[]
+
+  ville   Ville  @relation(fields: [villeId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  villeId String
+}
+
+model MetaDonnees {
+  id               String @id @default(cuid())
+  data              String
+ 
+  ville   Ville  @relation(fields: [villeId], references: [id]) // 1 ville est ajouter par un seul utilisateur
+  villeId String
+}
+
+// model Menu {
+//   id    String @id @default(cuid())
+//   infos String
+
+//   restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+//   restaurantId String
+// }
+
+// model Photos {
+//   id  String @id @default(cuid())
+//   url String
+
+//   restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+//   restaurantId String?
+
+//   ville   Ville?  @relation(fields: [villeId], references: [id], onDelete: Cascade)
+//   villeId String?
+
+//   logement   Logement? @relation(fields: [logementId], references: [id], onDelete: Cascade)
+//   logementId String?
+
+//   sitetouristic   SiteTouristic? @relation(fields: [sitetouristicId], references: [id], onDelete: Cascade)
+//   sitetouristicId String?
+
+//   vehicule   Vehicule? @relation(fields: [vehiculeId], references: [id], onDelete: Cascade)
+//   vehiculeId String?
+// }
+
+enum Role {
+  TOURISTES
+  PRESTATAIRES
+  ADMIN
+}
+
+model PrestataireType {
+  id   String @id @default(cuid())
+  type String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

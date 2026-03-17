@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kekel\\OneDrive\\Bureau\\Sout\\Projet-dev\\projet_fin_etude-front\u0026back\\projet_fin_etude-back\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\kekel\\OneDrive\\Bureau\\Sout\\Projet-dev\\projet_fin_etude-front\u0026back\\projet_fin_etude-back\\src\\auth\\auth.controller.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\auth\\auth.controller.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "auth.controller.ts",
+              "DocumentMoniker": "C:\\Users\\kekel\\OneDrive\\Bureau\\Sout\\Projet-dev\\projet_fin_etude-front\u0026back\\projet_fin_etude-back\\src\\auth\\auth.controller.ts",
+              "RelativeDocumentMoniker": "src\\auth\\auth.controller.ts",
+              "ToolTip": "C:\\Users\\kekel\\OneDrive\\Bureau\\Sout\\Projet-dev\\projet_fin_etude-front\u0026back\\projet_fin_etude-back\\src\\auth\\auth.controller.ts",
+              "RelativeToolTip": "src\\auth\\auth.controller.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2025-10-28T14:44:01.967Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
